@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catch a Board! 🏄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ RESULT MODAL ═══ -->
+  <div id="result-modal" class="modal-overlay">
+    <div class="modal-box result-box">
+      <div class="confetti-wrap" id="confetti-wrap"></div>
+      <div class="wave-icon" id="wave-icon">🏄</div>
+      <h2 id="result-title">Gnarly Score!</h2>
+      <div class="prize-badge" id="prize-badge">₱500</div>
+      <p id="result-subtitle">Claim your prize at the counter!</p>
+      <button onclick="closeResult()">Ride Again! 🤙</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ SETTINGS PANEL ═══ -->
+  <div id="settings-overlay" class="modal-overlay">
+    <div class="modal-box settings-box">
+      <button class="close-btn" onclick="closeSettings()" title="Close">✕</button>
+      <h2>⚙️ Prize Settings</h2>
+      <p class="settings-sub">Manage the prize pool. Boards pick randomly from this list.</p>
+
+      <!-- Prize list -->
+      <div class="prize-list" id="prize-list"></div>
+
+      <!-- Add form -->
+      <div class="add-form" id="add-form">
+        <input id="new-prize-name"  type="text"    placeholder="Prize name (e.g. ₱500 GC)" maxlength="40"/>
+        <input id="new-prize-emoji" type="text"    placeholder="Emoji (optional, e.g. 🎁)" maxlength="4"/>
+        <input id="new-prize-weight" type="number" placeholder="Weight (1–100)" min="1" max="100" value="10"/>
+        <button class="add-btn" onclick="addPrize()">＋ Add Prize</button>
+      </div>
+
+      <div class="settings-footer">
+        <span class="weight-hint">💡 Higher weight = picked more often</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ PAGE ═══════════ -->
+  <div class="page">
+
+    <!-- Settings gear -->
+    <button class="gear-btn" onclick="openSettings()" title="Prize Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+
+    <header>
+      <h1>🌊 Catch a Board!</h1>
+      <p class="subtitle">Pick a surfboard · Reveal your prize</p>
+    </header>
+
+    <main>
+      <canvas id="game-canvas"></canvas>
+      <p class="hint">Hover a board · Click to catch it!</p>
+
+      <div class="log-section">
+        <h3>🤙 Recent Catches</h3>
+        <div class="log-list" id="log-list">
+          <div class="log-empty">No catches yet — hang ten!</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>Home Solutions Depot Plus &mdash; Summerific Sale 🌞</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
